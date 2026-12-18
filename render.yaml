@@ -1,0 +1,25 @@
+# Render Blueprint: New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: zoho-desk-mcp
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free # free sleeps when idle; use starter to stay always-on
+    numInstances: 1
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: ZOHO_CLIENT_ID
+        sync: false
+      - key: ZOHO_CLIENT_SECRET
+        sync: false
+      - key: ZOHO_REFRESH_TOKEN
+        sync: false
+      - key: ZOHO_ORG_ID
+        sync: false
+      - key: ZOHO_ACCOUNTS_URL
+        value: https://accounts.zoho.com
+      - key: CONNECTOR_PASSWORD
+        sync: false
+      - key: SIGNING_SECRET
+        generateValue: true

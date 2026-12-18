@@ -28,7 +28,7 @@ export function createMcpServer(desk: DeskApi): McpServer {
 
 export function createApp(config: Config, deps: { fetch?: FetchLike } = {}): { app: Express; provider: SingleUserOAuthProvider } {
   const app = express();
-  app.set('trust proxy', 1); // Railway and most hosts sit behind one proxy
+  app.set('trust proxy', 1); // Render, Railway and most hosts sit behind one proxy
   app.disable('x-powered-by');
 
   const zoho = new ZohoDeskClient(config.zoho, deps.fetch);

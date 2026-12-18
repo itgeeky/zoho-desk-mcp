@@ -5,7 +5,7 @@
 
 export interface Config {
   port: number;
-  /** Public base URL of this server, e.g. https://zoho-desk-mcp.up.railway.app */
+  /** Public base URL of this server, e.g. https://zoho-desk-mcp.onrender.com */
   publicUrl: URL;
   /** Full MCP endpoint URL (publicUrl + /mcp). This is what you paste into Claude. */
   mcpUrl: URL;
@@ -70,9 +70,11 @@ export function loadZohoConfig(env: NodeJS.ProcessEnv = process.env): ZohoConfig
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   const port = Number(env.PORT || 3000);
 
+  // Render sets RENDER_EXTERNAL_URL (full https URL) on web services.
   // Railway sets RAILWAY_PUBLIC_DOMAIN when the service has a public domain.
   const rawPublic =
     env.PUBLIC_URL?.trim() ||
+    env.RENDER_EXTERNAL_URL?.trim() ||
     (env.RAILWAY_PUBLIC_DOMAIN ? `https://${env.RAILWAY_PUBLIC_DOMAIN}` : `http://localhost:${port}`);
   const publicUrl = new URL(stripSlash(rawPublic));
   const mcpUrl = new URL('/mcp', publicUrl);

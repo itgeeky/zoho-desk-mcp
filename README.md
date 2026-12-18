@@ -125,8 +125,22 @@ It should print your name and your first five tickets.
 Run it as **one instance** (Railway's default). Authorization codes are single-use per process; more
 replicas would still work but would weaken that check.
 
+### 4b. Deploy (Render)
+
+1. In Render: **New → Blueprint**, connect this GitHub repo. Render reads the included `render.yaml`
+   (Docker build, health check on `/healthz`, one instance).
+2. Render asks for the secret variables marked `sync: false`: `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`,
+   `ZOHO_REFRESH_TOKEN`, `ZOHO_ORG_ID`, `CONNECTOR_PASSWORD`. Fill them in from the table above.
+   `SIGNING_SECRET` is generated for you. Change `ZOHO_ACCOUNTS_URL` in `render.yaml` if you're not on the US data center.
+3. **Apply**. The server reads its address from `RENDER_EXTERNAL_URL`, so you don't need `PUBLIC_URL`
+   unless you add a custom domain.
+4. Open `https://<service>.onrender.com/` to check, then use `https://<service>.onrender.com/mcp` in Claude.
+
+The blueprint uses the **free** plan. Free services sleep after 15 minutes idle and take about a minute
+to wake, so Claude's first call after a pause can time out. Switch `plan` to `starter` to avoid that.
+
 **Elsewhere:** any host that runs a Docker image or `npm ci && npm run build && npm start` works
-(Fly.io, Render, Cloud Run, a VM). Set the same variables, plus `PUBLIC_URL` with the public `https://` address.
+(Fly.io, Cloud Run, a VM). Set the same variables, plus `PUBLIC_URL` with the public `https://` address.
 
 ### 5. Add it to Claude
 
